@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/uroo-dev/bubidan-system/security/advisories/new
+    about: Please report security bugs, RBAC bypasses, or patient privacy issues privately here instead of opening a public issue.
+  - name: Contributing Guide
+    url: https://github.com/uroo-dev/bubidan-system/blob/main/CONTRIBUTING.md
+    about: Read branch conventions, Pint/PHPUnit checks, and healthcare privacy standards before contributing.

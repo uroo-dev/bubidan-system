@@ -1,0 +1,53 @@
+name: Feature Request
+description: Propose a new feature, clinical workflow improvement, or UI enhancement for BUBIDAN.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Help shape **BUBIDAN**! Describe the healthcare or practice workflow need clearly so maintainers and contributors can design it securely.
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Target Interface / Role
+      options:
+        - Practice Management Dashboard (Owner / Admin)
+        - Clinical Midwifery Workflow (Midwife)
+        - Pediatric & Immunization Workflow (Pediatrician)
+        - Parent Portal (Parent / Patient)
+        - Cross-Platform / Architecture / Security
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Clinical or Operational Need
+      description: What challenge in maternal/child care or practice operations does this solve?
+      placeholder: e.g., Midwives need automated risk-flag reminders during ANC trimester 3 visits...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behavior, fields, views, or workflow steps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: security_considerations
+    attributes:
+      label: Authorization & Privacy Considerations
+      description: Which roles should view/create/update this data, and what audit or ownership checks apply?
+      placeholder: e.g., Only assigned Midwife and Practice Owner can edit; Parents have read-only access to their own summary.
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution Interest
+      options:
+        - label: I would like to work on a pull request for this feature (optional)

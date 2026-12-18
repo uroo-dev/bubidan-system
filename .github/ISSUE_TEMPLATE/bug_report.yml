@@ -1,0 +1,71 @@
+name: Bug Report
+description: Report a functional, UI, authorization, or setup bug in BUBIDAN.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **BUBIDAN**!
+        **Security notice:** If this bug involves an access-control bypass, data exposure, or vulnerability, please **do not** report it here—submit it privately via [GitHub Security Advisories](https://github.com/uroo-dev/bubidan-system/security/advisories/new).
+        **Privacy notice:** Never paste real patient records (PHI/PII) or `.env` credentials in issue reports.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected Area / Module
+      options:
+        - Practice Management Dashboard
+        - Parent Portal
+        - Maternal Healthcare (ANC / INC / PNC / KB)
+        - Child Healthcare & Immunization
+        - Appointments & Queue
+        - Billing & Inventory
+        - Authentication & RBAC
+        - Local Setup / Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what happened vs. what you expected.
+      placeholder: Describe the issue clearly...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to reproduce the behavior using synthetic/test data.
+      value: |
+        1. Log in as role '...'
+        2. Navigate to '...'
+        3. Perform action '...'
+        4. Observe error '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Runtime versions and browser/OS context.
+      value: |
+        - PHP Version:
+        - Laravel Version:
+        - Database (PostgreSQL / SQLite):
+        - Node.js Version:
+        - Browser / OS:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Error Output (Sanitized)
+      description: Paste sanitized stack traces or test output. Remove any secrets, tokens, or personal data.
+      render: text
