@@ -5,24 +5,24 @@ namespace App\Enums;
 enum UserRole: string
 {
     case Owner = 'owner';
+    case Bidan = 'bidan';
+    case Asisten = 'asisten';
     case Admin = 'admin';
-    case Midwife = 'midwife';
-    case Pediatrician = 'pediatrician';
-    case Parent = 'parent';
+    case Pasien = 'pasien';
 
     public function label(): string
     {
         return match ($this) {
             self::Owner => 'Pemilik Praktik',
-            self::Admin => 'Admin / Resepsionis',
-            self::Midwife => 'Bidan',
-            self::Pediatrician => 'Dokter Anak',
-            self::Parent => 'Orang Tua / Wali',
+            self::Bidan => 'Bidan',
+            self::Asisten => 'Asisten',
+            self::Admin => 'Admin',
+            self::Pasien => 'Pasien',
         };
     }
 
     /**
-     * Get the least-privilege default permissions for this role.
+     * Get the default permissions assigned to this role.
      *
      * @return list<PermissionName>
      */
@@ -31,59 +31,45 @@ enum UserRole: string
         return match ($this) {
             self::Owner => [
                 PermissionName::PatientsView,
-                PermissionName::AppointmentsManage,
-                PermissionName::FinanceView,
-                PermissionName::FinanceManage,
-                PermissionName::InventoryView,
-                PermissionName::InventoryManage,
+                PermissionName::StockView,
+                PermissionName::StockManage,
+                PermissionName::PricesManage,
+                PermissionName::ReportsClinical,
+                PermissionName::ReportsFinance,
                 PermissionName::UsersManage,
-                PermissionName::ReportsView,
-                PermissionName::SettingsManage,
-                PermissionName::AuditLogsView,
+                PermissionName::AuditView,
+            ],
+            self::Bidan => [
+                PermissionName::PatientsView,
+                PermissionName::PatientsManage,
+                PermissionName::QueueManage,
+                PermissionName::VitalsRecord,
+                PermissionName::ClinicalView,
+                PermissionName::ClinicalRecord,
+                PermissionName::LabViewSensitive,
+                PermissionName::ReferralsManage,
+                PermissionName::RemindersSend,
+                PermissionName::StockView,
+                PermissionName::ReportsClinical,
+            ],
+            self::Asisten => [
+                PermissionName::PatientsView,
+                PermissionName::QueueManage,
+                PermissionName::VitalsRecord,
+                PermissionName::RemindersSend,
+                PermissionName::StockView,
             ],
             self::Admin => [
                 PermissionName::PatientsView,
-                PermissionName::PatientsCreate,
-                PermissionName::PatientsUpdate,
-                PermissionName::PatientsVerifyGuardian,
-                PermissionName::AppointmentsManage,
-                PermissionName::FinanceView,
-                PermissionName::FinanceManage,
-                PermissionName::InventoryView,
-                PermissionName::InventoryManage,
-                PermissionName::ReportsView,
+                PermissionName::PatientsManage,
+                PermissionName::QueueManage,
+                PermissionName::RemindersSend,
+                PermissionName::BillingManage,
+                PermissionName::StockView,
+                PermissionName::StockManage,
             ],
-            self::Midwife => [
-                PermissionName::PatientsView,
-                PermissionName::PregnancyView,
-                PermissionName::PregnancyCreate,
-                PermissionName::PregnancyUpdate,
-                PermissionName::MedicalRecordsView,
-                PermissionName::MedicalRecordsCreate,
-                PermissionName::MedicalRecordsCorrect,
-                PermissionName::ChildHealthView,
-                PermissionName::ImmunizationManage,
-                PermissionName::PrescriptionsCreate,
-                PermissionName::InventoryView,
-                PermissionName::ReportsView,
-            ],
-            self::Pediatrician => [
-                PermissionName::PatientsView,
-                PermissionName::MedicalRecordsView,
-                PermissionName::MedicalRecordsCreate,
-                PermissionName::MedicalRecordsCorrect,
-                PermissionName::ChildHealthView,
-                PermissionName::ChildHealthCreate,
-                PermissionName::ChildHealthUpdate,
-                PermissionName::ChildRecordsCorrect,
-                PermissionName::ImmunizationManage,
-                PermissionName::PrescriptionsCreate,
-                PermissionName::InventoryView,
-                PermissionName::ReportsView,
-            ],
-            self::Parent => [
-                PermissionName::PortalAccess,
-                PermissionName::AppointmentsBookOwn,
+            self::Pasien => [
+                PermissionName::PortalView,
             ],
         };
     }

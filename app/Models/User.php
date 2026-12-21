@@ -7,13 +7,14 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'phone', 'password', 'is_active', 'last_login_at'])]
-#[Hidden(['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'])]
+#[Fillable(['name', 'email', 'phone', 'license_number', 'password', 'is_active'])]
+#[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -30,21 +31,47 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
-            'last_login_at' => 'datetime',
-            'two_factor_secret' => 'encrypted',
-            'two_factor_recovery_codes' => 'encrypted:array',
-            'two_factor_confirmed_at' => 'datetime',
         ];
     }
 
     /**
-     * Get the professional profile associated with a clinic staff user.
+     * Get the linked patient profile for portal users.
      *
-     * @return HasOne<StaffProfile, $this>
+     * @return HasOne<Patient, $this>
      */
-    public function staffProfile(): HasOne
+    public function patient(): HasOne
     {
-        return $this->hasOne(StaffProfile::class);
+        return $this->hasOne(Patient::class);
+    }
+
+    /**
+     * Get the clinic visits handled by this staff user.
+     *
+     * @return HasMany<Visit, $this>
+     */
+    public function visits(): HasMany
+    {
+        return $this->hasMany(Visit::class);
+    }
+
+    /**
+     * Get stock movements recorded by this user.
+     *
+     * @return HasMany<StockMovement, $this>
+     */
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class);
+    }
+
+    /**
+     * Get audit logs recorded for actions performed by this user.
+     *
+     * @return HasMany<AuditLog, $this>
+     */
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(AuditLog::class);
     }
 
     public function isActive(): bool
@@ -56,9 +83,9 @@ class User extends Authenticatable
     {
         return $this->hasAnyRole([
             UserRole::Owner,
+            UserRole::Bidan,
+            UserRole::Asisten,
             UserRole::Admin,
-            UserRole::Midwife,
-            UserRole::Pediatrician,
         ]);
     }
 }

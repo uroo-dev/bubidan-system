@@ -28,11 +28,11 @@ class UserFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'phone' => fake()->numerify('08##########'),
+            'phone' => fake()->unique()->numerify('08##########'),
+            'license_number' => null,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'is_active' => true,
-            'last_login_at' => null,
             'remember_token' => Str::random(10),
         ];
     }
@@ -42,7 +42,7 @@ class UserFactory extends Factory
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'email_verified_at' => null,
         ]);
     }
@@ -52,8 +52,18 @@ class UserFactory extends Factory
      */
     public function inactive(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_active' => false,
+        ]);
+    }
+
+    /**
+     * Indicate that the staff user has a professional license number.
+     */
+    public function withLicense(?string $licenseNumber = null): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'license_number' => $licenseNumber ?? fake()->numerify('SIPB-########'),
         ]);
     }
 

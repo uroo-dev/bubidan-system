@@ -5,37 +5,26 @@ namespace App\Enums;
 enum PermissionName: string
 {
     case PatientsView = 'patients.view';
-    case PatientsCreate = 'patients.create';
-    case PatientsUpdate = 'patients.update';
-    case PatientsVerifyGuardian = 'patients.verify_guardian';
+    case PatientsManage = 'patients.manage';
+    case QueueManage = 'queue.manage';
+    case VitalsRecord = 'vitals.record';
 
-    case PregnancyView = 'pregnancy.view';
-    case PregnancyCreate = 'pregnancy.create';
-    case PregnancyUpdate = 'pregnancy.update';
+    case ClinicalView = 'clinical.view';
+    case ClinicalRecord = 'clinical.record';
+    case LabViewSensitive = 'lab.view-sensitive';
 
-    case MedicalRecordsView = 'medical_records.view';
-    case MedicalRecordsCreate = 'medical_records.create';
-    case MedicalRecordsCorrect = 'medical_records.correct';
+    case ReferralsManage = 'referrals.manage';
+    case RemindersSend = 'reminders.send';
+    case BillingManage = 'billing.manage';
 
-    case ChildHealthView = 'child_health.view';
-    case ChildHealthCreate = 'child_health.create';
-    case ChildHealthUpdate = 'child_health.update';
-    case ChildRecordsCorrect = 'child_records.correct';
+    case StockView = 'stock.view';
+    case StockManage = 'stock.manage';
+    case PricesManage = 'prices.manage';
 
-    case ImmunizationManage = 'immunization.manage';
-    case AppointmentsManage = 'appointments.manage';
-    case AppointmentsBookOwn = 'appointments.book_own';
-
-    case FinanceView = 'finance.view';
-    case FinanceManage = 'finance.manage';
-
-    case InventoryView = 'inventory.view';
-    case InventoryManage = 'inventory.manage';
-    case PrescriptionsCreate = 'prescriptions.create';
+    case ReportsClinical = 'reports.clinical';
+    case ReportsFinance = 'reports.finance';
 
     case UsersManage = 'users.manage';
-    case ReportsView = 'reports.view';
-    case SettingsManage = 'settings.manage';
-    case AuditLogsView = 'audit_logs.view';
-    case PortalAccess = 'portal.access';
+    case AuditView = 'audit.view';
+    case PortalView = 'portal.view';
 }
