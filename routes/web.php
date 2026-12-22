@@ -17,4 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// Modul aplikasi BUBIDAN
+require __DIR__.'/modules/patients.php';
+require __DIR__.'/modules/visits.php';
+require __DIR__.'/modules/clinical.php';
+
 require __DIR__.'/auth.php';
