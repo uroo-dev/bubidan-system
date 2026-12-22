@@ -72,6 +72,7 @@ class RolePermissionSeeder extends Seeder
             ['email' => 'bidan@bubidan.test'],
             [
                 'name' => 'Bidan Demo',
+                'phone' => '081234567899',
                 'password' => Hash::make('password'),
                 'is_active' => true,
             ],

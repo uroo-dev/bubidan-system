@@ -13,8 +13,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'phone', 'license_number', 'password', 'is_active'])]
-#[Hidden(['password', 'remember_token'])]
+#[Fillable(['name', 'email', 'phone', 'license_number', 'password', 'is_active', 'activation_token', 'activation_expires_at'])]
+#[Hidden(['password', 'remember_token', 'activation_token', 'activation_expires_at'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
