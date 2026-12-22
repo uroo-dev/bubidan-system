@@ -24,5 +24,8 @@ require __DIR__.'/modules/clinical.php';
 require __DIR__.'/modules/immunizations.php';
 require __DIR__.'/modules/referrals.php';
 require __DIR__.'/modules/reminders.php';
+require __DIR__.'/modules/billing.php';
+require __DIR__.'/modules/stock.php';
+require __DIR__.'/modules/reports.php';
 
 require __DIR__.'/auth.php';
