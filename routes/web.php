@@ -21,5 +21,8 @@ Route::middleware('auth')->group(function () {
 require __DIR__.'/modules/patients.php';
 require __DIR__.'/modules/visits.php';
 require __DIR__.'/modules/clinical.php';
+require __DIR__.'/modules/immunizations.php';
+require __DIR__.'/modules/referrals.php';
+require __DIR__.'/modules/reminders.php';
 
 require __DIR__.'/auth.php';

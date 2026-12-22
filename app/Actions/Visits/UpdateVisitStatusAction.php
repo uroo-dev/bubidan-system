@@ -18,16 +18,18 @@ class UpdateVisitStatusAction
     public function execute(Visit $visit, array $data): Visit
     {
         $oldStatus = $visit->status;
+        $oldRemindedAt = $visit->reminded_at;
 
         $visit->update([
             'status' => $data['status'],
+            'reminded_at' => $data['reminded_at'] ?? $visit->reminded_at,
         ]);
 
         AuditLog::catat(
             'update',
             $visit,
-            ['status' => $oldStatus],
-            ['status' => $data['status']],
+            ['status' => $oldStatus, 'reminded_at' => $oldRemindedAt],
+            ['status' => $data['status'], 'reminded_at' => $data['reminded_at'] ?? $visit->reminded_at],
             'Perubahan status kunjungan'
         );
 

@@ -133,6 +133,11 @@ class VisitController extends Controller
             ])],
         ]);
 
+        // Saat status berubah menjadi selesai, set reminded_at untuk menghapus dari pengingat
+        if ($validated['status'] === Visit::STATUS_SELESAI && $visit->reminded_at === null) {
+            $validated['reminded_at'] = now();
+        }
+
         $action->execute($visit, $validated);
 
         return redirect()

@@ -1,0 +1,74 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="text-xl font-extrabold text-slate-900">Ubah Imunisasi</h2>
+        <p class="text-slate-500 text-sm mt-0.5">Perbarui data imunisasi {{ $immunization->patient->full_name }}.</p>
+    </x-slot>
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        @if ($errors->any())
+            <div class="mb-4 p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-700 text-sm">
+                <h4 class="font-bold mb-1">Mohon perbaiki kesalahan berikut:</h4>
+                <ul class="list-disc list-inside space-y-1 text-xs">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-5 sm:p-6">
+            <form method="POST" action="{{ route('immunizations.update', $immunization) }}" class="space-y-5">
+                @csrf
+                @method('PATCH')
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Pasien <span class="text-rose-500">*</span></label>
+                        <select name="patient_id" required class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                            <option value="">- Pilih pasien -</option>
+                            @foreach ($patients as $patient)
+                                <option value="{{ $patient->id }}" {{ old('patient_id', $immunization->patient_id) == $patient->id ? 'selected' : '' }}>
+                                    {{ $patient->full_name }} ({{ $patient->patient_number }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nama Vaksin <span class="text-rose-500">*</span></label>
+                        <input type="text" name="vaccine_name" value="{{ old('vaccine_name', $immunization->vaccine_name) }}" required class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Dosis ke <span class="text-rose-500">*</span></label>
+                        <input type="number" name="dose_number" value="{{ old('dose_number', $immunization->dose_number) }}" required min="1" max="10" class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Tanggal Diberikan <span class="text-rose-500">*</span></label>
+                        <input type="date" name="given_date" value="{{ old('given_date', $immunization->given_date?->format('Y-m-d')) }}" required class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Nomor Batch</label>
+                        <input type="text" name="batch_number" value="{{ old('batch_number', $immunization->batch_number) }}" class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Tempat Diberikan</label>
+                        <input type="text" name="given_at" value="{{ old('given_at', $immunization->given_at) }}" class="w-full h-11 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <div class="pt-4 flex items-center gap-3">
+                    <a href="{{ route('immunizations.show', $immunization) }}" class="text-sm font-semibold text-slate-500 hover:text-slate-800">Batal</a>
+                    <button type="submit" class="ml-auto inline-flex items-center gap-2 bg-blue-600 text-white text-sm font-bold px-6 py-2.5 rounded-xl hover:bg-blue-700 transition shadow-sm shadow-blue-200/40">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-app-layout>
